@@ -58,6 +58,45 @@ Several implemented systems are still partial. Emulator results and physical har
 
 ## Screenshots
 
+### Physical PS Vita — p141 · December 6, 2026
+
+Photographs from the real PS Vita OLED hardware test, not Vita3K. These show experimental gameplay, including unresolved rendering defects. FPS overlays are scene-specific observations, not a whole-game benchmark.
+
+<div align="center">
+  <img src="docs/screenshots/physical-vita-05.jpg" width="850" alt="p141 physical PS Vita gameplay photograph 5">
+  <p><em>Imperial Prison — p141 · physical hardware</em></p>
+</div>
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/physical-vita-01.jpg" width="100%" alt="p141 physical PS Vita test photograph 1"><br><em>Hardware test · 01</em></td>
+    <td width="50%"><img src="docs/screenshots/physical-vita-02.jpg" width="100%" alt="p141 physical PS Vita test photograph 2"><br><em>Hardware test · 02</em></td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/physical-vita-03.jpg" width="100%" alt="p141 physical PS Vita test photograph 3"><br><em>Hardware test · 03</em></td>
+    <td width="50%"><img src="docs/screenshots/physical-vita-04.jpg" width="100%" alt="p141 physical PS Vita test photograph 4"><br><em>Hardware test · 04</em></td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/physical-vita-06.jpg" width="100%" alt="p141 physical PS Vita test photograph 6"><br><em>Hardware test · 06</em></td>
+    <td width="50%"><img src="docs/screenshots/physical-vita-07.jpg" width="100%" alt="p141 physical PS Vita test photograph 7"><br><em>Hardware test · 07</em></td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/physical-vita-08.jpg" width="100%" alt="p141 physical PS Vita test photograph 8"><br><em>Hardware test · 08</em></td>
+    <td width="50%"><img src="docs/screenshots/physical-vita-09.jpg" width="100%" alt="p141 physical PS Vita test photograph 9"><br><em>Hardware test · 09</em></td>
+  </tr>
+</table>
+
+[Read the full p141 hardware development log](docs/devlogs/2026-12-06-p141.md).
+
 ### Historical prototype — Vita3K
 
 Development captures from **Vita3K (PC emulator)**, collected December 5, 2026. Window titles are retained for transparency. Displayed emulator FPS must not be interpreted as physical Vita performance.
