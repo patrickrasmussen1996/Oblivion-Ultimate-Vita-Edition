@@ -8,9 +8,9 @@
 ![Platform](https://img.shields.io/badge/Platform-PS_Vita-244b80?style=for-the-badge)
 ![Architecture](https://img.shields.io/badge/Architecture-ARMv7-7d633d?style=for-the-badge)
 ![Status](https://img.shields.io/badge/Status-Pre--Alpha-b58b49?style=for-the-badge)
-![Hardware milestone](https://img.shields.io/badge/Hardware_milestone-v067-39734d?style=for-the-badge)
+![Hardware milestone](https://img.shields.io/badge/Hardware_milestone-p141-39734d?style=for-the-badge)
 
-[About](#about) · [Development status](#development-status) · [Screenshots](#screenshots) · [Roadmap](#roadmap) · [Credits](#credits)
+[About](#about) · [Development status](#development-status) · [Screenshots](#screenshots) · [Devlog](#development-log) · [Roadmap](#roadmap) · [Credits](#credits)
 
 </div>
 
@@ -28,34 +28,37 @@ This is my first game porting project, which I work on alongside nursing school.
 
 **Pre-alpha — not yet a complete playable game.**
 
-The v067 milestone successfully runs on physical PS Vita hardware. Character creation and movement inside the Imperial Prison have been demonstrated, although loading remains slow and can be unstable.
+The reconstructed original Oblivion engine now runs natively on physical PS Vita. The current hardware candidate, **p141**, reaches Imperial Prison gameplay through New Game, with scripted dialogue and NPC arrivals demonstrated. Save/Load reliability, rendering correctness and heavy-scene performance remain major development priorities.
 
-| Physical hardware milestone | Result |
+### Physical hardware milestones
+
+| Build | Result |
 | --- | --- |
-| Imperial Prison performance after loading | 30.87–40.08 FPS (approximately 36 FPS) |
-| Native execution | ARMv7 |
-| CPU affinity tests | Four cores accessible with CapUnlocker |
-| CPU/GPU clocks | Not reliably recorded; overclocking was used during testing |
+| v067 (earlier native prototype) | Character creation, prison movement and approximately 31–40 FPS in a limited scene |
+| p133 (reconstructed engine) | Existing save loaded in under 30 seconds; original NPC voices demonstrated |
+| p141 (reconstructed engine) | New Game, improved perceived input responsiveness, scripted prison sequence; approximately 2.7–22.7 FPS in photographed scenes |
 
-These measurements describe a limited prison scene, not the complete game. Four-core access does not imply full multicore utilization.
+The earlier prototype and reconstructed engine are different implementations, and these results are not controlled comparisons. The p141 test recorded ARM 444 MHz and GPU 222 MHz, with no explicit performance profile enabled. Four-core access was previously demonstrated with CapUnlocker; full utilization is not yet established.
 
 ### Current progress
 
-- [x] Native startup on physical PS Vita
-- [x] Character creation and FaceGen customization
-- [x] Original prison geometry, DDS textures and lighting
+- [x] Reconstructed engine startup and interactive gameplay on physical PS Vita
+- [x] Character creation and FaceGen
+- [x] Original prison geometry and textures (rendering defects remain)
 - [x] Grounded player movement and collision
-- [x] Original background music
-- [x] Initial HUD and crosshair
-- [ ] Reliable startup and prison loading
-- [ ] Complete first-person arms, fists and combat
-- [ ] Reliable original dialogue on physical hardware
-- [ ] Complete NPC behavior and scripted tutorial
+- [x] Original music and NPC voice playback
+- [x] HUD, menus and scripted prison dialogue
+- [ ] Reliable Save/Load (p141 crashes on Continue and manual Save)
+- [ ] Correct environmental and character lighting/materials
+- [ ] Stable performance in NPC-heavy scenes
+- [ ] Complete combat and tutorial on physical hardware
 - [ ] Full exterior world streaming
 
 Several implemented systems are still partial. Emulator results and physical hardware results are tracked separately.
 
 ## Screenshots
+
+### Historical prototype — Vita3K
 
 Development captures from **Vita3K (PC emulator)**, collected December 5, 2026. Window titles are retained for transparency. Displayed emulator FPS must not be interpreted as physical Vita performance.
 
@@ -78,13 +81,19 @@ Development captures from **Vita3K (PC emulator)**, collected December 5, 2026. 
   </tr>
 </table>
 
-The exaggerated FaceGen preview demonstrates slider deformation at an extreme setting. These are work-in-progress captures, not final visuals. v068 is shown in emulator captures; the documented physical hardware milestone remains v067.
+The exaggerated FaceGen preview demonstrates slider deformation at an extreme setting. These are work-in-progress captures, not final visuals. v068 is shown in these historical emulator captures; v067 was the earlier prototype hardware milestone.
+
+## Development log
+
+- [6 December 2026 — p141 physical hardware milestone](docs/devlogs/2026-12-06-p141.md): gameplay, detailed FPS observations, Save/Load crashes and rendering issues.
 
 ## Technical direction
 
-The existing native Vita implementation uses VitaSDK, vitaGL/GXM, C++, Rust-based asset processing and Jolt Physics. The current development approach uses original game data rather than conventional static recompilation of the original x86 executable.
+The earlier native prototype used VitaSDK, vitaGL/GXM, C++, Rust-based asset processing and Jolt Physics. That working v067 baseline is preserved.
 
-We are also exploring a more direct adaptation of the reconstructed Oblivion engine used by [Viblivion](https://github.com/new-coke/viblivion), including a Vita-specific graphics backend and ARMv7 optimizations. This is an experimental direction, not a completed port. The working v067 hardware baseline is being preserved while alternatives are evaluated.
+The active development track adapts the reconstructed original Oblivion engine from [Viblivion](https://github.com/new-coke/viblivion) and [TES4Decomp](https://github.com/SurDno/tes4decomp-public) to native ARMv7, using a Vita-specific vitaGL/GXM graphics backend, shader translation and persistent shader caching. Original PC game data is used locally.
+
+Independent optimization work includes vertex/index processing, memory copies, GPU buffer management, native GXM profiling and optional fourth-core support. Candidate improvements require validation before being treated as physical hardware gains.
 
 ## Roadmap
 
@@ -92,9 +101,10 @@ We are also exploring a more direct adaptation of the reconstructed Oblivion eng
 | --- | --- |
 | Native hardware proof of concept | Achieved (v067) |
 | Loading stability and hardware profiling | In development |
-| Reconstructed engine feasibility and integration | Experimental |
-| First-person combat and original sound events | Planned |
-| Complete Imperial Prison sequence | Planned |
+| Reconstructed engine running on physical hardware | Achieved (p133/p141; experimental) |
+| Original audio and scripted dialogue | Demonstrated; further validation needed |
+| Save/Load and rendering correctness | In development |
+| Complete Imperial Prison sequence | In development |
 | Playable tutorial through the sewer exit | First alpha target |
 | Cyrodiil and the full original game | Long-term goal |
 
