@@ -19,8 +19,8 @@
 ## Gameplay demonstration
 
 <div align="center">
-  <a href="https://youtu.be/0WhqRa8a1YU"><img src="https://i.ytimg.com/vi/0WhqRa8a1YU/hqdefault.jpg" width="640" alt="Watch Oblivion running natively on physical PS Vita OLED"></a>
-  <p><strong><a href="https://youtu.be/0WhqRa8a1YU">▶ Watch the four-minute physical PS Vita gameplay demonstration on YouTube</a></strong></p>
+  <a href="https://youtu.be/2H7E8WosEIA"><img src="https://i.ytimg.com/vi/2H7E8WosEIA/hqdefault.jpg" width="640" alt="Watch Oblivion running natively on physical PS Vita OLED"></a>
+  <p><strong><a href="https://youtu.be/2H7E8WosEIA">▶ Watch the four-minute physical PS Vita gameplay demonstration on YouTube</a></strong></p>
   <p><em>p141 · PS Vita OLED · December 6, 2026 · Experimental pre-alpha</em></p>
 </div>
 
