@@ -10,11 +10,23 @@
 ![Status](https://img.shields.io/badge/Status-Pre--Alpha-b58b49?style=for-the-badge)
 ![Hardware milestone](https://img.shields.io/badge/Hardware_milestone-p141-39734d?style=for-the-badge)
 
-[About](#about) · [Development status](#development-status) · [Screenshots](#screenshots) · [Devlog](#development-log) · [Roadmap](#roadmap) · [Credits](#credits)
+[Gameplay video](#gameplay-demonstration) · [About](#about) · [Development status](#development-status) · [Screenshots](#screenshots) · [Devlog](#development-log) · [Roadmap](#roadmap) · [Credits](#credits)
 
 </div>
 
 ---
+
+## Gameplay demonstration
+
+<div align="center">
+  <a href="https://youtu.be/0WhqRa8a1YU"><img src="https://i.ytimg.com/vi/0WhqRa8a1YU/hqdefault.jpg" width="640" alt="Watch Oblivion running natively on physical PS Vita OLED"></a>
+  <p><strong><a href="https://youtu.be/0WhqRa8a1YU">▶ Watch the four-minute physical PS Vita gameplay demonstration on YouTube</a></strong></p>
+  <p><em>p141 · PS Vita OLED · December 6, 2026 · Experimental pre-alpha</em></p>
+</div>
+
+Recorded directly from physical hardware, demonstrating the current native ARMv7 port rather than emulation or remote play. Rendering defects, variable performance and Save/Load instability remain unresolved in this milestone.
+
+[Read the accompanying hardware development log](docs/devlogs/2026-12-06-p141.md).
 
 ## About
 
