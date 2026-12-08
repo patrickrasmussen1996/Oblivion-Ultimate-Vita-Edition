@@ -96,6 +96,28 @@ Several implemented systems are still partial. Emulator results and physical har
 
 ## Screenshots
 
+### Physical PS Vita — p205 · December 8, 2026
+
+I finally got to walk around Cyrodiil on my own Vita! These are five real photos from that hardware test, not AI artwork or emulator captures. The fog and reduced rendering detail are part of the current experimental build. There's still a lot of work to do on performance, but getting outside and being able to explore, jump and fight enemies is a huge step forward for me.
+
+<div align="center">
+  <img src="docs/screenshots/IMG_0144.jpeg" width="850" alt="Cyrodiil shoreline running on a physical PS Vita OLED">
+  <p><em>Cyrodiil on my Vita — p205, December 8, 2026</em></p>
+</div>
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/IMG_0145.jpeg" width="100%" alt="p205 outdoor gameplay photograph"><br><em>Exploring the shoreline</em></td>
+    <td width="50%"><img src="docs/screenshots/IMG_0146.jpeg" width="100%" alt="p205 physical Vita outdoor gameplay photograph"><br><em>Outdoor gameplay</em></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/IMG_0147.jpeg" width="100%" alt="p205 physical Vita vegetation and terrain"><br><em>Exploring Cyrodiil</em></td>
+    <td width="50%"><img src="docs/screenshots/IMG_0148.jpeg" width="100%" alt="p205 physical Vita outdoor rendering"><br><em>Exterior rendering test</em></td>
+  </tr>
+</table>
+
+[Read the p205 development update](docs/devlogs/2026-12-08-p205.md).
+
 ### Physical PS Vita — p141 · December 6, 2026
 
 Photographs from the real PS Vita OLED hardware test, not Vita3K. These show experimental gameplay, including unresolved rendering defects. FPS overlays are scene-specific observations, not a whole-game benchmark.
