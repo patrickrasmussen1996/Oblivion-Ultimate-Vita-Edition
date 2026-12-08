@@ -22,11 +22,22 @@
 
 Build p205 successfully exits the Imperial Sewers and reaches outdoor gameplay on my PS Vita OLED. Movement, jumping, sword combat and spellcasting have been demonstrated, with approximately 14–15 FPS visible in photographed outdoor scenes. Spell effects can still cause significant slowdowns.
 
-Development is now focused on performance, simplified lighting and effects, multicore optimization and world streaming. A new physical-hardware gameplay video showing the journey from character creation to Cyrodiil is planned. **We're closer to our first playable demo than ever before.** No release date is announced.
+Development is now focused on performance, simplified lighting and effects, multicore optimization and world streaming. I've now uploaded a new 16-minute video with live commentary. I start a new character, play through part of the opening tutorial and then load an existing save in Cyrodiil. Seeing the open world running on my own Vita is a huge milestone for me. **We're closer to our first playable demo than ever before.** No release date is announced.
 
 [Read Development Update #3](docs/devlogs/2026-12-08-p205.md).
 
 ## Gameplay demonstration
+
+<div align="center">
+  <a href="https://youtu.be/1tHxiUh2XLw"><img src="https://i.ytimg.com/vi/1tHxiUh2XLw/hqdefault.jpg" width="850" alt="AI-generated promotional thumbnail for p205 gameplay"></a>
+  <p><sub>The thumbnail is AI-generated promotional artwork, not a gameplay screenshot. The video itself is real native gameplay filmed directly on my physical PS Vita OLED.</sub></p>
+  <p><strong><a href="https://youtu.be/1tHxiUh2XLw">▶ Watch the new 16-minute gameplay video</a></strong></p>
+  <p><em>p205 · December 8, 2026 · Live commentary · Pre-alpha</em></p>
+</div>
+
+I saw around 15–20 FPS in some interiors and up to 24 FPS outside. Heavy scripted fights and spells can still cause severe slowdowns and temporary gray screens. Performance is what I'm working on now. The camera framing isn't perfect in some sections, but the outdoor gameplay is clearer towards the end.
+
+### Previous gameplay video — p141
 
 <div align="center">
   <a href="https://youtu.be/2H7E8WosEIA"><img src="https://i.ytimg.com/vi/2H7E8WosEIA/hqdefault.jpg" width="640" alt="AI-generated promotional artwork for the physical PS Vita gameplay video"></a>
@@ -51,7 +62,7 @@ This is my first game porting project, which I work on alongside nursing school.
 
 **Pre-alpha — not yet a complete playable game.**
 
-The reconstructed original Oblivion engine now runs natively on physical PS Vita. The current hardware candidate, **p205**, has successfully reached Cyrodiil through the sewer exit. Texture corruption has been substantially resolved in tested scenes. Stable performance, spell effects, exterior save/reload and long-duration streaming remain priorities.
+The reconstructed original Oblivion engine now runs natively on physical PS Vita. The current hardware candidate, **p205**, has successfully reached Cyrodiil through the sewer exit. Texture corruption has been substantially resolved in tested scenes. Loading an existing exterior save has also worked on my Vita. Stable performance, spell effects, repeatable exterior save/reload and long-duration streaming remain priorities.
 
 ### Physical hardware milestones
 
@@ -73,6 +84,7 @@ The earlier prototype and reconstructed engine are different implementations, an
 - [x] Grounded player movement and collision
 - [x] Original music and NPC voice playback
 - [x] HUD, menus and scripted prison dialogue
+- [x] Loading an existing Cyrodiil save on physical hardware
 - [ ] Reliable Save/Load across interiors and exteriors
 - [ ] Correct environmental and character lighting/materials
 - [ ] Stable performance in NPC-heavy scenes
