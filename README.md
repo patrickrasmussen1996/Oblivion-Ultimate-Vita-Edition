@@ -8,13 +8,23 @@
 ![Platform](https://img.shields.io/badge/Platform-PS_Vita-244b80?style=for-the-badge)
 ![Architecture](https://img.shields.io/badge/Architecture-ARMv7-7d633d?style=for-the-badge)
 ![Status](https://img.shields.io/badge/Status-Pre--Alpha-b58b49?style=for-the-badge)
-![Hardware milestone](https://img.shields.io/badge/Hardware_milestone-p141-39734d?style=for-the-badge)
+![Hardware milestone](https://img.shields.io/badge/Hardware_milestone-p205-39734d?style=for-the-badge)
 
 [Gameplay video](#gameplay-demonstration) · [About](#about) · [Development status](#development-status) · [Screenshots](#screenshots) · [Devlog](#development-log) · [Roadmap](#roadmap) · [Credits](#credits)
 
 </div>
 
 ---
+
+## Latest development update — December 8, 2026
+
+**Cyrodiil is now running on physical PS Vita!**
+
+Build p205 successfully exits the Imperial Sewers and reaches outdoor gameplay on my PS Vita OLED. Movement, jumping, sword combat and spellcasting have been demonstrated, with approximately 14–15 FPS visible in photographed outdoor scenes. Spell effects can still cause significant slowdowns.
+
+Development is now focused on performance, simplified lighting and effects, multicore optimization and world streaming. A new physical-hardware gameplay video showing the journey from character creation to Cyrodiil is planned. **We're closer to our first playable demo than ever before.** No release date is announced.
+
+[Read Development Update #3](docs/devlogs/2026-12-08-p205.md).
 
 ## Gameplay demonstration
 
@@ -25,7 +35,7 @@
   <p><em>p141 · PS Vita OLED · December 6, 2026 · Experimental pre-alpha</em></p>
 </div>
 
-Recorded directly from physical hardware, demonstrating the current native ARMv7 port rather than emulation or remote play. Rendering defects, variable performance and Save/Load instability remain unresolved in this milestone.
+Recorded directly from physical hardware, demonstrating an earlier build of the native ARMv7 port rather than emulation or remote play. Rendering defects, variable performance and Save/Load instability were unresolved in this historical milestone.
 
 [Read the accompanying hardware development log](docs/devlogs/2026-12-06-p141.md).
 
@@ -41,7 +51,7 @@ This is my first game porting project, which I work on alongside nursing school.
 
 **Pre-alpha — not yet a complete playable game.**
 
-The reconstructed original Oblivion engine now runs natively on physical PS Vita. The current hardware candidate, **p141**, reaches Imperial Prison gameplay through New Game, with scripted dialogue and NPC arrivals demonstrated. Save/Load reliability, rendering correctness and heavy-scene performance remain major development priorities.
+The reconstructed original Oblivion engine now runs natively on physical PS Vita. The current hardware candidate, **p205**, has successfully reached Cyrodiil through the sewer exit. Texture corruption has been substantially resolved in tested scenes. Stable performance, spell effects, exterior save/reload and long-duration streaming remain priorities.
 
 ### Physical hardware milestones
 
@@ -50,6 +60,8 @@ The reconstructed original Oblivion engine now runs natively on physical PS Vita
 | v067 (earlier native prototype) | Character creation, prison movement and approximately 31–40 FPS in a limited scene |
 | p133 (reconstructed engine) | Existing save loaded in under 30 seconds; original NPC voices demonstrated |
 | p141 (reconstructed engine) | New Game, improved perceived input responsiveness, scripted prison sequence; approximately 2.7–22.7 FPS in photographed scenes |
+| p190 | Major texture corruption fix validated on physical hardware |
+| p205 | Sewer exit and outdoor movement, combat and magic demonstrated; approximately 14–15 FPS in photographed exterior scenes |
 
 The earlier prototype and reconstructed engine are different implementations, and these results are not controlled comparisons. The p141 test recorded ARM 444 MHz and GPU 222 MHz, with no explicit performance profile enabled. Four-core access was previously demonstrated with CapUnlocker; full utilization is not yet established.
 
@@ -57,14 +69,15 @@ The earlier prototype and reconstructed engine are different implementations, an
 
 - [x] Reconstructed engine startup and interactive gameplay on physical PS Vita
 - [x] Character creation and FaceGen
-- [x] Original prison geometry and textures (rendering defects remain)
+- [x] Original prison geometry and textures; major corruption issue resolved in tested scenes
 - [x] Grounded player movement and collision
 - [x] Original music and NPC voice playback
 - [x] HUD, menus and scripted prison dialogue
-- [ ] Reliable Save/Load (p141 crashes on Continue and manual Save)
+- [ ] Reliable Save/Load across interiors and exteriors
 - [ ] Correct environmental and character lighting/materials
 - [ ] Stable performance in NPC-heavy scenes
-- [ ] Complete combat and tutorial on physical hardware
+- [x] Tutorial route through sewer exit and outdoor combat demonstrated on physical hardware
+- [ ] Stable 30 FPS throughout the tutorial
 - [ ] Full exterior world streaming
 
 Several implemented systems are still partial. Emulator results and physical hardware results are tracked separately.
@@ -137,6 +150,8 @@ The exaggerated FaceGen preview demonstrates slider deformation at an extreme se
 
 ## Development log
 
+- [8 December 2026 — p205: Cyrodiil on physical PS Vita](docs/devlogs/2026-12-08-p205.md): outdoor gameplay breakthrough and performance roadmap.
+
 - [6 December 2026 — p141 physical hardware milestone](docs/devlogs/2026-12-06-p141.md): gameplay, detailed FPS observations, Save/Load crashes and rendering issues.
 
 ## Technical direction
@@ -156,9 +171,10 @@ Independent optimization work includes vertex/index processing, memory copies, G
 | Reconstructed engine running on physical hardware | Achieved (p133/p141; experimental) |
 | Original audio and scripted dialogue | Demonstrated; further validation needed |
 | Save/Load and rendering correctness | In development |
-| Complete Imperial Prison sequence | In development |
-| Playable tutorial through the sewer exit | First alpha target |
-| Cyrodiil and the full original game | Long-term goal |
+| Complete Imperial Prison sequence | Route demonstrated on hardware; further regression testing needed |
+| Playable tutorial through the sewer exit | Route demonstrated; performance and stability work ongoing |
+| First exterior gameplay in Cyrodiil | Demonstrated (p205) |
+| Full original game | Long-term goal |
 
 The first public milestone is intended to be an early playable alpha covering the original opening, character creation, Imperial Prison and the tutorial through the sewer exit into Cyrodiil. This is a target, not a release commitment.
 
