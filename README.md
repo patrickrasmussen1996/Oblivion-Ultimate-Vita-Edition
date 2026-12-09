@@ -8,7 +8,7 @@
 ![Platform](https://img.shields.io/badge/Platform-PS_Vita-244b80?style=for-the-badge)
 ![Architecture](https://img.shields.io/badge/Architecture-ARMv7-7d633d?style=for-the-badge)
 ![Status](https://img.shields.io/badge/Status-Pre--Alpha-b58b49?style=for-the-badge)
-![Hardware milestone](https://img.shields.io/badge/Hardware_milestone-p229-39734d?style=for-the-badge)
+![Hardware milestone](https://img.shields.io/badge/Hardware_benchmark-p253-39734d?style=for-the-badge)
 
 [Gameplay video](#gameplay-demonstration) · [About](#about) · [Development status](#development-status) · [Screenshots](#screenshots) · [Devlog](#development-log) · [Roadmap](#roadmap) · [Credits](#credits)
 
@@ -16,11 +16,69 @@
 
 ---
 
-## Latest development update — December 8, 2026
+## Latest development update — December 9, 2026
+
+**All ten official DLCs, an in-game Achievement Journal and exclusive Ultimate Vita Edition challenges!**
+
+The latest development candidate, **p265**, is now running on my physical PS Vita. This is a big step towards making Ultimate Vita Edition more than a straightforward port of the original game.
+
+### What's new in p265
+
+| Feature | Current status |
+| --- | --- |
+| Official DLC | All ten add-ons loaded in Vita3K; DLC quest notifications observed on physical Vita |
+| Installed Content | New in-game pause-menu entry, confirmed on physical Vita |
+| Achievement Journal | Accessible from the main menu and in-game pause menu; pause-menu entry confirmed on hardware |
+| Achievement catalog | 361 definitions, with many gameplay triggers still under development |
+| Achievement tracking | Up to three tracked challenges, optional HUD tracker; interface needs refinement |
+| Achievement rewards | Optional items and small permanent character bonuses; persistence and usability still being validated |
+| Projectile magic | Flare, frost and shock hit a target in the new Vita3K test; hardware validation pending |
+| LiveArea | New application icon confirmed on physical Vita; background and launch presentation still unfinished |
+
+### A new reason to explore Cyrodiil
+
+The planned achievement catalog includes:
+
+- **50 original Oblivion achievements**
+- **10 original Shivering Isles achievements**
+- **300 exclusive Ultimate Vita Edition challenges** — 170 Bronze, 100 Silver and 30 Gold
+- **1 Platinum: Keeping the Gates Open**
+
+The exclusive challenges cover combat, magic, exploration, stealth, trading, crafting and some deliberately silly activities. Think stealing a vase during a specific evening time window, fighting in the Arena without armor or eating an unreasonable amount of cheese.
+
+The journal is designed to show progress, track selected challenges and preview optional rewards. Rewards range from ordinary supplies, scrolls and humorous items to carefully limited bonuses such as +5 Magicka at a major milestone. The intent is to preserve Oblivion's original balance.
+
+**Work in progress:** only 41 of the 300 exclusive challenges currently have implemented tracking rules, some of which are approximate. Nine of the ten Shivering Isles achievement requirements still need implementation or verification. The full catalog and Platinum are not yet obtainable. The journal's appearance, tracking and reward claiming are being refined. Native Vita trophies remain a separate feasibility goal.
+
+### All official DLCs
+
+Shivering Isles, Knights of the Nine, Horse Armor, The Orrery, Wizard's Tower, Thieves Den, Vile Lair, Mehrunes' Razor, Spell Tomes and Fighter's Stronghold are recognized in the current development configuration. Individual DLC gameplay and save compatibility still require extensive testing.
+
+### Physical Vita performance and stability
+
+The preceding **p253** hardware benchmark (session 34) completed all 28 measurement segments without an observed crash. Nine short segments did not meet the minimum frame-count requirement.
+
+| Physical PS Vita — p253 | Average FPS |
+| --- | ---: |
+| Imperial Sewers, stationary | 29.5 |
+| Imperial Sewers, water simulation every two frames | 30.0 |
+| Cyrodiil exterior, stationary | 26.4 |
+| Cyrodiil exterior, walking | 17.9 |
+| Cyrodiil arrival | 24.2 |
+| Dungeon02, standard lighting | 8.1 |
+| Dungeon02, experimental specular disabled | 16.0 |
+
+ARM 444 MHz / GPU 222 MHz; most scenes used 50% internal rendering scale. Differences in scene workload prevent treating the Dungeon02 results as a controlled speedup. These are scene-specific measurements, not whole-game or native-resolution FPS.
+
+p265 has passed a manual physical Vita gameplay check. Its controlled hardware benchmark is currently pending results. Performance feels broadly similar so far, and longer loading times are being investigated. Major engine optimization remains a priority, particularly draw submission, batching, loading, multicore scheduling and ARM NEON. Multicore and NEON optimization work is not yet implemented in p265.
+
+**New physical Vita photos are planned for later today. A new gameplay video is planned after the next development build is ready.** The existing media below remains labeled with its original build. No public release date has been announced.
+
+### Previous benchmark milestone — p229 (December 8, 2026)
 
 **30 FPS in the Imperial Sewers and 27 FPS outdoors on physical PS Vita!**
 
-Build **p229** is now our hardware-validated development baseline. All 16 segments of the controlled benchmark completed, with no observed crashes during the session.
+Build **p229** was our hardware-validated development baseline. All 16 segments of the controlled benchmark completed, with no observed crashes during the session.
 
 | Physical PS Vita benchmark | Average FPS |
 | --- | ---: |
@@ -37,10 +95,6 @@ These are measured results from session 32 on physical hardware (ARM 444 MHz, GP
 Asynchronous logging improved the stationary exterior A/B result from 21.9 to 27.0 FPS, while the experimental specular-disabled Dungeon02 test reduced draw calls from 831 to 290. The new packed shader cache also works on hardware.
 
 I have additionally explored Imperial City in an earlier p215 hardware session, including shops, NPC interactions, combat, crime and imprisonment. Several gameplay issues remain under investigation.
-
-**Current development (p232–p234, work in progress):** improved analog movement has been tested in Vita3K, with full-stick movement now reaching approximately 300–340 engine units per second versus around 100 previously. Physical validation is still pending. Persuasion selection and controller handling of quest popups are under investigation. Further priorities include rendering optimization, multicore work, lockpicking, real projectile-magic testing and world streaming.
-
-The two gameplay videos below show earlier builds; there is no new p229 footage yet. The numbers above come from hardware benchmark logs. No public release date has been announced.
 
 ## Gameplay demonstration
 
@@ -76,9 +130,11 @@ This is my first game porting project, which I work on alongside nursing school.
 
 ## Development status
 
+**Latest candidate: p265 — manual physical Vita gameplay confirmed; controlled benchmark pending.**
+
 **Pre-alpha — not yet a complete playable game.**
 
-The reconstructed original Oblivion engine now runs natively on physical PS Vita. The current hardware-validated baseline, **p229**, builds on the p205 breakthrough of reaching Cyrodiil through the sewer exit. Controlled hardware tests now demonstrate 30 FPS in the stationary sewer scene and 27 FPS in a stationary exterior scene. Texture corruption has been substantially resolved in tested scenes. Loading an existing exterior save has also worked on my Vita. Stable performance, spell effects, repeatable exterior save/reload and long-duration streaming remain priorities.
+The reconstructed original Oblivion engine now runs natively on physical PS Vita. The earlier hardware-validated baseline, **p229**, builds on the p205 breakthrough of reaching Cyrodiil through the sewer exit. Controlled hardware tests now demonstrate 30 FPS in the stationary sewer scene and 27 FPS in a stationary exterior scene. Texture corruption has been substantially resolved in tested scenes. Loading an existing exterior save has also worked on my Vita. Stable performance, spell effects, repeatable exterior save/reload and long-duration streaming remain priorities.
 
 ### Physical hardware milestones
 
@@ -91,6 +147,9 @@ The reconstructed original Oblivion engine now runs natively on physical PS Vita
 | p205 | Sewer exit and outdoor movement, combat and magic demonstrated; approximately 14–15 FPS in photographed exterior scenes |
 | p215 | Extended Imperial City gameplay, including NPC interaction, crime and imprisonment; gameplay defects remain |
 | p229 | 16/16 hardware benchmark segments completed; 30 FPS in stationary sewer tests, 27 FPS stationary exterior, 18 FPS exterior walking |
+| p243 | 16/16 hardware benchmark segments completed; controller and gameplay regression testing |
+| p253 | 28/28 segments completed, no observed crash; nine short measurement segments |
+| p265 | Manual hardware gameplay confirmed; DLC quest notifications, Achievements and Installed Content pause-menu entries; controlled benchmark pending |
 
 The earlier prototype and reconstructed engine are different implementations, and these results are not controlled comparisons. The p141 test recorded ARM 444 MHz and GPU 222 MHz, with no explicit performance profile enabled. Four-core access was previously demonstrated with CapUnlocker; full utilization is not yet established.
 
@@ -114,6 +173,8 @@ The earlier prototype and reconstructed engine are different implementations, an
 Several implemented systems are still partial. Emulator results and physical hardware results are tracked separately.
 
 ## Screenshots
+
+*New physical Vita photos are planned for later today; the existing images below document earlier milestones.*
 
 ### Physical PS Vita — p205 · December 8, 2026
 
@@ -203,6 +264,9 @@ The exaggerated FaceGen preview demonstrates slider deformation at an extreme se
 
 ## Development log
 
+- **9 December 2026 — p265:** official DLC activation, Achievement Journal and optional rewards, new pause-menu entries, LiveArea icon and improved projectile-magic tests. See the latest development update above.
+- **9 December 2026 — p253:** 28-segment physical hardware benchmark completed without an observed crash; further rendering and gameplay diagnostics.
+
 - **8 December 2026 — p229:** hardware benchmark milestone (16/16 segments), asynchronous logging, packed shader cache and experimental lighting optimization. See the latest development update above.
 
 - [8 December 2026 — p205: Cyrodiil on physical PS Vita](docs/devlogs/2026-12-08-p205.md): outdoor gameplay breakthrough and performance roadmap.
@@ -230,7 +294,12 @@ Independent optimization work includes vertex/index processing, memory copies, G
 | Playable tutorial through the sewer exit | Route demonstrated; performance and stability work ongoing |
 | First exterior gameplay in Cyrodiil | Demonstrated (p205) |
 | Improved analog movement and menu controls | Emulator-tested analog changes; hardware validation and menu fixes pending |
-| Optional Ultimate Vita Edition achievements | Planned: original achievements plus a proposed 300 additional challenges; native trophy support and scope not yet confirmed |
+| Official DLC support | All ten add-ons loaded in Vita3K; quest notifications observed on hardware; full gameplay validation pending |
+| Ultimate Vita Edition achievements | 361 definitions, journal and rewards implemented in part; 259 exclusive triggers pending, others need validation |
+| Achievement Journal and rewards | Pause-menu access confirmed on hardware; progress, tracking, claiming and persistence refinement ongoing |
+| Native Vita trophies | Feasibility investigation; separate from internal achievements |
+| Professional LiveArea and startup presentation | Icon confirmed on hardware; background, splash and music unfinished |
+| Engine performance and loading | Batching, multicore, NEON and loading improvements remain development priorities |
 | Full original game | Long-term goal |
 
 The first public milestone is intended to be an early playable alpha covering the original opening, character creation, Imperial Prison and the tutorial through the sewer exit into Cyrodiil. This is a target, not a release commitment.
