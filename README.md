@@ -8,7 +8,7 @@
 ![Platform](https://img.shields.io/badge/Platform-PS_Vita-244b80?style=for-the-badge)
 ![Architecture](https://img.shields.io/badge/Architecture-ARMv7-7d633d?style=for-the-badge)
 ![Status](https://img.shields.io/badge/Status-Pre--Alpha-b58b49?style=for-the-badge)
-![Hardware milestone](https://img.shields.io/badge/Hardware_benchmark-p253-39734d?style=for-the-badge)
+![Hardware milestone](https://img.shields.io/badge/Hardware_benchmark-p338-39734d?style=for-the-badge)
 
 [Gameplay video](#gameplay-demonstration) · [About](#about) · [Development status](#development-status) · [Screenshots](#screenshots) · [Devlog](#development-log) · [Roadmap](#roadmap) · [Credits](#credits)
 
@@ -16,7 +16,31 @@
 
 ---
 
-## Latest development update — December 9, 2026
+## Latest development update — December 10, 2026
+
+**Engine optimization and multicore rendering — still cooking! 🐇**
+
+Development is currently focused on making Oblivion more playable on real PS Vita hardware. The latest hardware-tested build, **p338**, completed all 21 benchmark segments with no failed save loads in session 47.
+
+A dedicated rendering thread has delivered promising improvements in selected, workload-matched tests:
+
+| Physical PS Vita — p338 | Immediate rendering | Dedicated render thread |
+| --- | ---: | ---: |
+| Dungeon02 | 13.4 FPS | 20.6 FPS (+54%) |
+| Glenroy | 7.3 FPS | 9.6 FPS (+32%) |
+
+Dungeon02 recorded approximately 35% lower frame time. Tests used 50% internal rendering scale, ARM 444 MHz and GPU 222 MHz. Market District and stationary outdoor first-person tests showed no meaningful improvement from the render thread, so these gains are not representative of the whole game.
+
+The next development iteration is still in progress, focusing on improved multicore utilization, reduced buffer synchronization and redundant graphics commands, background NPC processing, faster loading and archive decompression, and memory management. New optimizations are not yet performance-validated on physical Vita.
+
+The primary goal remains stable 30 FPS first-person gameplay on physical PS Vita while preserving the original Oblivion experience.
+
+No new photos or footage in today's update; the focus is on internal engine work. Previous physical hardware gameplay videos remain available:
+
+- [p205 — 16-minute gameplay demonstration](https://youtu.be/1tHxiUh2XLw)
+- [p141 — four-minute gameplay demonstration](https://youtu.be/2H7E8WosEIA)
+
+## Previous development update — December 9, 2026
 
 **All ten official DLCs, an in-game Achievement Journal and exclusive Ultimate Vita Edition challenges!**
 
@@ -72,7 +96,7 @@ ARM 444 MHz / GPU 222 MHz; most scenes used 50% internal rendering scale. Differ
 
 p265 has passed a manual physical Vita gameplay check. Its controlled hardware benchmark is currently pending results. Performance feels broadly similar so far, and longer loading times are being investigated. Major engine optimization remains a priority, particularly draw submission, batching, loading, multicore scheduling and ARM NEON. Multicore and NEON optimization work is not yet implemented in p265.
 
-**New physical Vita photos are planned for later today. A new gameplay video is planned after the next development build is ready.** The existing media below remains labeled with its original build. No public release date has been announced.
+The existing media below remains labeled with its original build. New footage will be shared when available. No public release date has been announced.
 
 ### Previous benchmark milestone — p229 (December 8, 2026)
 
@@ -130,11 +154,11 @@ This is my first game porting project, which I work on alongside nursing school.
 
 ## Development status
 
-**Latest candidate: p265 — manual physical Vita gameplay confirmed; controlled benchmark pending.**
+**Latest hardware-tested build: p338 — 21 benchmark segments completed; dedicated render-thread gains verified in selected scenes. Further engine optimization is in progress.**
 
 **Pre-alpha — not yet a complete playable game.**
 
-The reconstructed original Oblivion engine now runs natively on physical PS Vita. The earlier hardware-validated baseline, **p229**, builds on the p205 breakthrough of reaching Cyrodiil through the sewer exit. Controlled hardware tests now demonstrate 30 FPS in the stationary sewer scene and 27 FPS in a stationary exterior scene. Texture corruption has been substantially resolved in tested scenes. Loading an existing exterior save has also worked on my Vita. Stable performance, spell effects, repeatable exterior save/reload and long-duration streaming remain priorities.
+The reconstructed original Oblivion engine now runs natively on physical PS Vita. The historical hardware-validated baseline, **p229**, builds on the p205 breakthrough of reaching Cyrodiil through the sewer exit. Controlled hardware tests now demonstrate 30 FPS in the stationary sewer scene and 27 FPS in a stationary exterior scene. Texture corruption has been substantially resolved in tested scenes. Loading an existing exterior save has also worked on my Vita. Stable performance, spell effects, repeatable exterior save/reload and long-duration streaming remain priorities.
 
 ### Physical hardware milestones
 
@@ -149,7 +173,8 @@ The reconstructed original Oblivion engine now runs natively on physical PS Vita
 | p229 | 16/16 hardware benchmark segments completed; 30 FPS in stationary sewer tests, 27 FPS stationary exterior, 18 FPS exterior walking |
 | p243 | 16/16 hardware benchmark segments completed; controller and gameplay regression testing |
 | p253 | 28/28 segments completed, no observed crash; nine short measurement segments |
-| p265 | Manual hardware gameplay confirmed; DLC quest notifications, Achievements and Installed Content pause-menu entries; controlled benchmark pending |
+| p265 | Manual hardware gameplay confirmed; DLC quest notifications, Achievements and Installed Content pause-menu entries |
+| p338 | 21 hardware benchmark segments completed; dedicated rendering thread improved Dungeon02 from 13.4 to 20.6 FPS and Glenroy from 7.3 to 9.6 FPS in matched tests |
 
 The earlier prototype and reconstructed engine are different implementations, and these results are not controlled comparisons. The p141 test recorded ARM 444 MHz and GPU 222 MHz, with no explicit performance profile enabled. Four-core access was previously demonstrated with CapUnlocker; full utilization is not yet established.
 
@@ -174,7 +199,7 @@ Several implemented systems are still partial. Emulator results and physical har
 
 ## Screenshots
 
-*New physical Vita photos are planned for later today; the existing images below document earlier milestones.*
+*The existing physical Vita photos below document earlier milestones. No new photos accompany the December 10 engine optimization update.*
 
 ### Physical PS Vita — p205 · December 8, 2026
 
@@ -263,6 +288,8 @@ Development captures from **Vita3K (PC emulator)**, collected December 5, 2026. 
 The exaggerated FaceGen preview demonstrates slider deformation at an extreme setting. These are work-in-progress captures, not final visuals. v068 is shown in these historical emulator captures; v067 was the earlier prototype hardware milestone.
 
 ## Development log
+
+- **10 December 2026 — p338:** physical hardware benchmark, dedicated render-thread gains in selected scenes, and ongoing engine optimization. See the latest development update above.
 
 - **9 December 2026 — p265:** official DLC activation, Achievement Journal and optional rewards, new pause-menu entries, LiveArea icon and improved projectile-magic tests. See the latest development update above.
 - **9 December 2026 — p253:** 28-segment physical hardware benchmark completed without an observed crash; further rendering and gameplay diagnostics.
