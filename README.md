@@ -8,7 +8,7 @@
 ![Platform](https://img.shields.io/badge/Platform-PS_Vita-244b80?style=for-the-badge)
 ![Architecture](https://img.shields.io/badge/Architecture-ARMv7-7d633d?style=for-the-badge)
 ![Status](https://img.shields.io/badge/Status-Pre--Alpha-b58b49?style=for-the-badge)
-![Hardware milestone](https://img.shields.io/badge/Hardware_benchmark-p338-39734d?style=for-the-badge)
+![Hardware milestone](https://img.shields.io/badge/Hardware_milestone-p366-39734d?style=for-the-badge)
 
 [Gameplay video](#gameplay-demonstration) · [About](#about) · [Development status](#development-status) · [Screenshots](#screenshots) · [Devlog](#development-log) · [Roadmap](#roadmap) · [Credits](#credits)
 
@@ -16,11 +16,67 @@
 
 ---
 
-## Latest development update — December 10, 2026
+## Latest development update — December 11, 2026
+
+**24 minutes of real open-world gameplay on PS Vita — still cooking! 🐇**
+
+<div align="center">
+  <a href="https://www.youtube.com/watch?v=zq_s2DnM7wE"><img src="https://i.ytimg.com/vi/zq_s2DnM7wE/hqdefault.jpg" width="850" alt="Promotional thumbnail for the p366 open-world gameplay video"></a>
+  <p><strong><a href="https://www.youtube.com/watch?v=zq_s2DnM7wE">▶ Watch the new 24-minute gameplay video with live commentary</a></strong></p>
+  <p><em>p366 · December 11, 2026 · Physical PS Vita · Native ARMv7 · Pre-alpha</em></p>
+  <p><sub>The thumbnail is AI-generated promotional artwork, not an actual gameplay screenshot. The video itself was recorded directly from physical PS Vita hardware.</sub></p>
+</div>
+
+This time I finally had a proper phone stand and could play with both hands while explaining the port, its features and the development process. Rather than another scripted benchmark, this is ordinary gameplay.
+
+The session includes Imperial City exploration, arrest and prison escape, combat with guards, NPC interactions, save loading, entering and leaving Rindir's Staffs, and fast travel to Frostcrag Spire and Cheydinhal. I observed around 30 FPS for much of my visit to Frostcrag Spire. Performance still varies considerably by location, camera direction and activity.
+
+This is the original 2006 Oblivion running natively on the handheld, not remote play, cloud streaming or the cancelled PSP game.
+
+### Physical hardware progress — STEP281–283
+
+Dedicated rendering and dynamic buffer snapshots have now been tested together on physical hardware. Selected workload-matched results from p358 (session 51):
+
+| Scene | Immediate rendering | Render thread + buffer copy | Frame-time reduction |
+| --- | ---: | ---: | ---: |
+| Dungeon02 | 13.5 FPS (74.3 ms) | 23.0 FPS (43.4 ms) | 42% |
+| Glenroy encounter | 7.4 FPS (134.8 ms) | 11.6 FPS (86.4 ms) | 36% |
+
+These measurements used 50% internal scene scale, ARM 444 MHz and GPU 222 MHz. They are scene-specific, not whole-game or native-resolution performance. Session 51 subsequently crashed during a cell transition.
+
+**p366 — latest hardware-tested milestone**
+
+| Physical hardware test | Result |
+| --- | --- |
+| Memory stress (session 52) | 17/17 real door transitions completed, no failed save loads or crash |
+| Shader-stall regression (session 54) | 5/5 door transitions and measurement segments completed while deliberately compiling a problematic shader |
+| Previously crashing exterior transition | Completed in both sessions 52 and 54; still takes roughly 46–47 seconds |
+| Ordinary gameplay (session 55) | Nearly 24 minutes of exploration, combat, save loading and fast travel; ended in a memory-related crash |
+
+Recent engine changes include dedicated render-thread scheduling, dynamic buffer copying, background NPC budgeting, faster archive decompression with libdeflate, early texture uploads during loading, and improved memory reclamation during cell transitions. Shader-worker priority and affinity changes allowed gameplay to continue during the deliberately triggered long-running shader compilation; the shader itself remains unresolved.
+
+### STEP284 — in active development
+
+The extended gameplay session exposed a FaceGen allocation failure at the heap limit, as well as intermittent flashing colours during physics interactions in Rindir's Staffs. These are now specific regression targets rather than hypothetical issues.
+
+Development builds through **p371** include work on:
+
+- An Xbox 360-inspired runtime memory budget, emergency allocation reserve and safer FaceGen loading.
+- A smaller FaceGen morph-data cache, while retaining higher-resolution character and face textures.
+- CPU/GPU-aware adaptive resolution and bilinear scene upscaling.
+- Degraded-rendering fallback shaders for compatible geometry when original shaders fail.
+- Support for previously missing signed V8U8 texture uploads.
+- Render-core reservation and improved thread scheduling.
+
+These newer changes are **not yet validated on physical Vita**. Visual corruption has also been observed in a Vita3K regression, and its exact cause is still being investigated. Further geometry, draw submission, GPU state management, high-level NPC processing, multicore and loading optimizations are underway.
+
+The target is stable 30 FPS first-person gameplay with improved image quality, not merely higher benchmark scores at the lowest possible resolution. There is still no public playable release or announced release date.
+
+## Previous development update — December 10, 2026
 
 **Engine optimization and multicore rendering — still cooking! 🐇**
 
-Development is currently focused on making Oblivion more playable on real PS Vita hardware. The latest hardware-tested build, **p338**, completed all 21 benchmark segments with no failed save loads in session 47.
+Development is currently focused on making Oblivion more playable on real PS Vita hardware. At this milestone, hardware-tested build **p338** completed all 21 benchmark segments with no failed save loads in session 47.
 
 A dedicated rendering thread has delivered promising improvements in selected, workload-matched tests:
 
@@ -35,7 +91,7 @@ The next development iteration is still in progress, focusing on improved multic
 
 The primary goal remains stable 30 FPS first-person gameplay on physical PS Vita while preserving the original Oblivion experience.
 
-No new photos or footage in today's update; the focus is on internal engine work. Previous physical hardware gameplay videos remain available:
+This historical update focused on internal engine work. Earlier physical hardware gameplay videos remain available:
 
 - [p205 — 16-minute gameplay demonstration](https://youtu.be/1tHxiUh2XLw)
 - [p141 — four-minute gameplay demonstration](https://youtu.be/2H7E8WosEIA)
@@ -122,6 +178,10 @@ I have additionally explored Imperial City in an earlier p215 hardware session, 
 
 ## Gameplay demonstration
 
+**Latest video: [p366 — 24 minutes of open-world gameplay with live commentary](https://www.youtube.com/watch?v=zq_s2DnM7wE).** See the December 11 update above for the full context and known issues.
+
+### Previous gameplay video — p205
+
 <div align="center">
   <a href="https://youtu.be/1tHxiUh2XLw"><img src="https://i.ytimg.com/vi/1tHxiUh2XLw/hqdefault.jpg" width="850" alt="AI-generated promotional thumbnail for p205 gameplay"></a>
   <p><sub>The thumbnail is AI-generated promotional artwork, not a gameplay screenshot. The video itself is real native gameplay filmed directly on my physical PS Vita OLED.</sub></p>
@@ -154,11 +214,11 @@ This is my first game porting project, which I work on alongside nursing school.
 
 ## Development status
 
-**Latest hardware-tested build: p338 — 21 benchmark segments completed; dedicated render-thread gains verified in selected scenes. Further engine optimization is in progress.**
+**Latest hardware-tested build: p366 — repeated door transitions, deliberate shader-stall regression and nearly 24 minutes of ordinary gameplay. STEP284 development through p371 is underway; newer changes await physical hardware validation.**
 
 **Pre-alpha — not yet a complete playable game.**
 
-The reconstructed original Oblivion engine now runs natively on physical PS Vita. The historical hardware-validated baseline, **p229**, builds on the p205 breakthrough of reaching Cyrodiil through the sewer exit. Controlled hardware tests now demonstrate 30 FPS in the stationary sewer scene and 27 FPS in a stationary exterior scene. Texture corruption has been substantially resolved in tested scenes. Loading an existing exterior save has also worked on my Vita. Stable performance, spell effects, repeatable exterior save/reload and long-duration streaming remain priorities.
+The reconstructed original Oblivion engine now runs natively on physical PS Vita. The historical hardware-validated baseline, **p229**, builds on the p205 breakthrough of reaching Cyrodiil through the sewer exit. Controlled hardware tests now demonstrate 30 FPS in the stationary sewer scene and 27 FPS in a stationary exterior scene. Texture corruption has been substantially resolved in tested scenes. Loading an existing exterior save has also worked on my Vita. p366 further demonstrates fast travel between distant locations, combat, crime and imprisonment, and repeatable shop transitions. Sustained memory safety, graphical correctness, stable performance, spell effects and reliable save/load remain priorities.
 
 ### Physical hardware milestones
 
@@ -175,6 +235,9 @@ The reconstructed original Oblivion engine now runs natively on physical PS Vita
 | p253 | 28/28 segments completed, no observed crash; nine short measurement segments |
 | p265 | Manual hardware gameplay confirmed; DLC quest notifications, Achievements and Installed Content pause-menu entries |
 | p338 | 21 hardware benchmark segments completed; dedicated rendering thread improved Dungeon02 from 13.4 to 20.6 FPS and Glenroy from 7.3 to 9.6 FPS in matched tests |
+| p351 | 43/43 hardware benchmark segments; render thread + buffer copy improved selected scenes; manual gameplay exposed severe shader-related stalls |
+| p358 | Matched Dungeon02 and Glenroy gains with render thread + buffer copy; cell-transition crash exposed memory exhaustion |
+| p366 | 17/17 memory-stress transitions and 5/5 shader-stall transitions completed; nearly 24 minutes of real open-world gameplay, ending in a FaceGen memory-related crash |
 
 The earlier prototype and reconstructed engine are different implementations, and these results are not controlled comparisons. The p141 test recorded ARM 444 MHz and GPU 222 MHz, with no explicit performance profile enabled. Four-core access was previously demonstrated with CapUnlocker; full utilization is not yet established.
 
@@ -187,7 +250,10 @@ The earlier prototype and reconstructed engine are different implementations, an
 - [x] Original music and NPC voice playback
 - [x] HUD, menus and scripted prison dialogue
 - [x] Loading an existing Cyrodiil save on physical hardware
+- [x] Fast travel to Frostcrag Spire and Cheydinhal demonstrated on physical hardware
+- [x] Repeated authentic interior/exterior door transitions demonstrated on physical hardware
 - [ ] Reliable Save/Load across interiors and exteriors
+- [ ] Sustained gameplay without memory-related crashes
 - [ ] Correct environmental and character lighting/materials
 - [ ] Stable performance in NPC-heavy scenes
 - [x] Tutorial route through sewer exit and outdoor combat demonstrated on physical hardware
@@ -199,7 +265,7 @@ Several implemented systems are still partial. Emulator results and physical har
 
 ## Screenshots
 
-*The existing physical Vita photos below document earlier milestones. No new photos accompany the December 10 engine optimization update.*
+*The physical Vita photos below document earlier milestones. For the latest footage, watch the [p366 24-minute gameplay video](https://www.youtube.com/watch?v=zq_s2DnM7wE).*
 
 ### Physical PS Vita — p205 · December 8, 2026
 
@@ -289,6 +355,8 @@ The exaggerated FaceGen preview demonstrates slider deformation at an extreme se
 
 ## Development log
 
+- **11 December 2026 — p366 / STEP284:** [24-minute real gameplay video](https://www.youtube.com/watch?v=zq_s2DnM7wE), repeated-door memory stress and shader-stall regressions; new work on sustained memory safety, FaceGen, rendering quality and engine optimization.
+
 - **10 December 2026 — p338:** physical hardware benchmark, dedicated render-thread gains in selected scenes, and ongoing engine optimization. See the latest development update above.
 
 - **9 December 2026 — p265:** official DLC activation, Achievement Journal and optional rewards, new pause-menu entries, LiveArea icon and improved projectile-magic tests. See the latest development update above.
@@ -326,7 +394,9 @@ Independent optimization work includes vertex/index processing, memory copies, G
 | Achievement Journal and rewards | Pause-menu access confirmed on hardware; progress, tracking, claiming and persistence refinement ongoing |
 | Native Vita trophies | Feasibility investigation; separate from internal achievements |
 | Professional LiveArea and startup presentation | Icon confirmed on hardware; background, splash and music unfinished |
-| Engine performance and loading | Batching, multicore, NEON and loading improvements remain development priorities |
+| Open-world gameplay and fast travel | Demonstrated on p366; sustained memory safety and broader world streaming remain under development |
+| Visual quality | Higher-resolution face textures, adaptive resolution, upscaling and shader fallback in development; hardware validation pending |
+| Engine performance and loading | Dedicated render thread and buffer-copy gains demonstrated; geometry, GPU state, multicore, NEON, AI and loading optimization ongoing |
 | Full original game | Long-term goal |
 
 The first public milestone is intended to be an early playable alpha covering the original opening, character creation, Imperial Prison and the tutorial through the sewer exit into Cyrodiil. This is a target, not a release commitment.
